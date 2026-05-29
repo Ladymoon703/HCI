@@ -1,0 +1,118 @@
+export const PATIENTS = [
+  {
+    id: 'zhang',
+    name: '张先生',
+    age: 68,
+    initial: '张',
+    stage: 'PD Stage II',
+    careDays: 128,
+    deviceId: 'NG-RBT-2026-0042',
+    metrics: [
+      { label: '震颤指数', value: '2.4', unit: '/10', trend: 'down', change: '-8%', color: 'cyan' },
+      { label: '步态稳定性', value: '78', unit: '%', trend: 'up', change: '+5%', color: 'emerald' },
+      { label: '认知反应', value: '正常', unit: '', trend: 'neutral', change: '稳定', color: 'violet' },
+      { label: '心率', value: '72', unit: 'bpm', trend: 'neutral', change: '静息', color: 'rose' },
+    ],
+    meds: { done: 3, total: 4, next: '14:00 左旋多巴' },
+    rehab: [40, 65, 55, 80, 70, 30, 0],
+    risk: { level: '低', desc: '基于步态 + 居家活动综合推断' },
+    sensorAmp: { imu: 1.2, emg: 0.9, gait: 1.1 },
+    messages: [
+      {
+        id: 'z1',
+        role: 'robot',
+        time: '09:12',
+        text: '早安，张先生。今早您的震颤指数较昨日下降 8%，建议进行 15 分钟节律性步行训练。',
+        tag: '主动关怀',
+      },
+      {
+        id: 'z2',
+        role: 'patient',
+        time: '09:14',
+        text: '好的，我一会儿在客厅走一走。',
+      },
+      {
+        id: 'z3',
+        role: 'robot',
+        time: '09:14',
+        text: '已为您开启客厅安全监护模式。若检测到步态不稳，我会立即提醒并通知家属端。',
+        tag: '安全监护',
+      },
+      {
+        id: 'z4',
+        role: 'robot',
+        time: '09:18',
+        text: '检测到您静坐超过 40 分钟，是否需要我播放舒缓音乐并引导一次手指灵活性练习？',
+        tag: '行为干预',
+      },
+    ],
+  },
+  {
+    id: 'li',
+    name: '李女士',
+    age: 71,
+    initial: '李',
+    stage: 'PD Stage III',
+    careDays: 256,
+    deviceId: 'NG-RBT-2026-0018',
+    metrics: [
+      { label: '震颤指数', value: '4.1', unit: '/10', trend: 'up', change: '+12%', color: 'cyan' },
+      { label: '步态稳定性', value: '62', unit: '%', trend: 'down', change: '-3%', color: 'emerald' },
+      { label: '认知反应', value: '略慢', unit: '', trend: 'neutral', change: '关注', color: 'violet' },
+      { label: '心率', value: '81', unit: 'bpm', trend: 'neutral', change: '轻度升高', color: 'rose' },
+    ],
+    meds: { done: 2, total: 4, next: '12:30 普拉克索' },
+    rehab: [20, 35, 45, 30, 50, 10, 0],
+    risk: { level: '中', desc: '步态波动增大，建议加强防跌倒监护' },
+    sensorAmp: { imu: 1.6, emg: 1.3, gait: 1.4 },
+    messages: [
+      {
+        id: 'l1',
+        role: 'robot',
+        time: '08:45',
+        text: '李女士，昨夜监测到 2 次夜间震颤发作，已记录并同步至主治医师工作台。',
+        tag: '夜间监测',
+      },
+      {
+        id: 'l2',
+        role: 'robot',
+        time: '09:02',
+        text: '建议今日缩短单次步行至 10 分钟，分 2 次完成，我会在旁实时评估平衡性。',
+        tag: '康复调整',
+      },
+    ],
+  },
+  {
+    id: 'wang',
+    name: '王先生',
+    robotAddress: '王大爷',
+    age: 65,
+    initial: '王',
+    stage: 'PD Stage I',
+    careDays: 45,
+    deviceId: 'NG-RBT-2026-0091',
+    metrics: [
+      { label: '震颤指数', value: '1.8', unit: '/10', trend: 'down', change: '-15%', color: 'cyan' },
+      { label: '步态稳定性', value: '85', unit: '%', trend: 'up', change: '+8%', color: 'emerald' },
+      { label: '认知反应', value: '良好', unit: '', trend: 'neutral', change: '稳定', color: 'violet' },
+      { label: '心率', value: '68', unit: 'bpm', trend: 'neutral', change: '静息', color: 'rose' },
+    ],
+    meds: { done: 4, total: 4, next: '明日 08:00' },
+    rehab: [55, 70, 60, 75, 80, 45, 20],
+    risk: { level: '低', desc: '康复依从性优秀，继续保持当前方案' },
+    sensorAmp: { imu: 0.9, emg: 0.7, gait: 0.85 },
+    messages: [
+      {
+        id: 'w1',
+        role: 'robot',
+        time: '10:00',
+        text: '王先生，本周康复目标已完成 92%，表现非常出色！',
+        tag: '正向激励',
+      },
+    ],
+  },
+]
+
+export function getPatient(id) {
+  return PATIENTS.find((p) => p.id === id) ?? PATIENTS[0]
+}
